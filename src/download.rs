@@ -68,21 +68,7 @@ pub struct ModelDownloader {
 
 impl ModelDownloader {
     pub fn new() -> Result<Self, DownloadError> {
-        let client = Client::builder()
-            .https_only(true)
-            .connect_timeout(Duration::from_secs(15))
-            // The blocking client applies this to each read, not to the whole file.
-            .timeout(Duration::from_secs(60))
-            .referer(false)
-            .redirect(redirect::Policy::custom(|attempt| {
-                if attempt.previous().len() >= 8 || !allowed_source(attempt.url()) {
-                    attempt.error("unexpected download redirect")
-                } else {
-                    attempt.follow()
-                }
-            }))
-            .build()
-            .map_err(|error| DownloadError::Request(error.without_url()))?;
+        let client = download_client(allowed_source)?;
         Ok(Self { client })
     }
 
@@ -135,11 +121,33 @@ impl ModelDownloader {
     }
 }
 
-fn allowed_source(url: &Url) -> bool {
+pub(crate) fn download_client(allowed: fn(&Url) -> bool) -> Result<Client, DownloadError> {
+    Client::builder()
+        .https_only(true)
+        .connect_timeout(Duration::from_secs(15))
+        // The blocking client applies this to each read, not to the whole file.
+        .timeout(Duration::from_secs(60))
+        .referer(false)
+        .redirect(redirect::Policy::custom(move |attempt| {
+            if attempt.previous().len() >= 8 || !allowed(attempt.url()) {
+                attempt.error("unexpected download redirect")
+            } else {
+                attempt.follow()
+            }
+        }))
+        .build()
+        .map_err(|error| DownloadError::Request(error.without_url()))
+}
+
+pub(crate) fn clean_https_url(url: &Url) -> bool {
     url.scheme() == "https"
         && url.port_or_known_default() == Some(443)
         && url.username().is_empty()
         && url.password().is_none()
+}
+
+fn allowed_source(url: &Url) -> bool {
+    clean_https_url(url)
         && url.host_str().is_some_and(|host| {
             host == "huggingface.co"
                 || host.ends_with(".huggingface.co")
@@ -147,7 +155,7 @@ fn allowed_source(url: &Url) -> bool {
         })
 }
 
-fn ensure_directory(path: &Path) -> Result<(), DownloadError> {
+pub(crate) fn ensure_directory(path: &Path) -> Result<(), DownloadError> {
     match fs::create_dir(path) {
         Ok(()) => Ok(()),
         Err(err) if err.kind() == io::ErrorKind::AlreadyExists => {
@@ -170,7 +178,7 @@ fn staging_path(destination: &Path, suffix: &str) -> PathBuf {
     destination.with_file_name(format!(".ez-{key:x}.{suffix}"))
 }
 
-fn transfer(
+pub(crate) fn transfer(
     client: &Client,
     url: &str,
     destination: &Path,
@@ -326,7 +334,7 @@ fn response_start(body: &Response, offset: u64, total: u64) -> Result<u64, Downl
     Ok(start)
 }
 
-fn file_length(path: &Path) -> Result<Option<u64>, DownloadError> {
+pub(crate) fn file_length(path: &Path) -> Result<Option<u64>, DownloadError> {
     match fs::symlink_metadata(path) {
         Ok(meta) if meta.is_file() && !is_link(&meta) => Ok(Some(meta.len())),
         Ok(_) => Err(DownloadError::UnsafePath(path.to_owned())),
@@ -335,7 +343,7 @@ fn file_length(path: &Path) -> Result<Option<u64>, DownloadError> {
     }
 }
 
-fn is_link(meta: &fs::Metadata) -> bool {
+pub(crate) fn is_link(meta: &fs::Metadata) -> bool {
     #[cfg(windows)]
     {
         use std::os::windows::fs::MetadataExt;

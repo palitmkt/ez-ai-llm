@@ -163,7 +163,7 @@ fn validate_models(models: &[Model]) -> Result<(), CatalogError> {
     Ok(())
 }
 
-fn portable_component(value: &str) -> bool {
+pub(crate) fn portable_component(value: &str) -> bool {
     if value.is_empty()
         || value.len() > 255
         || value.starts_with('.')

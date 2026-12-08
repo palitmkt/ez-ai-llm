@@ -15,9 +15,11 @@
 
 已完成模型清單解析器與單檔下載器。下載器只接受清單中具有固定版本與 SHA-256 的 Hugging Face 檔案，將檔案存到指定資料夾的 `models/<模型 ID>/`，並保留原始分卷檔名。下載中會回報進度；中斷後可用暫存檔續傳。檔案大小與 SHA-256 都符合清單才會轉成正式檔案。
 
-執行 `cargo test --locked` 可驗證解析器與下載器。第一次執行可能需要下載 Rust 套件；預設測試只用本機測試伺服器，不下載模型。也可手動執行 `cargo test --locked downloads_and_resumes_a_pinned_hugging_face_file -- --ignored`，用 [Stories 260K 測試模型](https://huggingface.co/ggml-org/test-model-stories260K) 驗證實際下載與續傳（單檔約 1.2 MB）。
+Windows x64 引擎管理核心也已完成：可依硬體相容性結果排序 CUDA 13.5 → Vulkan → CPU，從 GitHub 下載或離線匯入已校驗的官方 ZIP，並啟停只在本機開放的 `llama-server`。見[引擎管理](docs/ENGINE.md)。
 
-桌面介面、完整下載佇列、磁碟空間預檢與引擎管理尚未實作。Qwen4-35B-A3B 範例已核對清單中的來源資訊，但尚未下載完整模型或驗證引擎相容性、MTP 配對及硬體需求。
+執行 `cargo test --locked` 可驗證核心功能。第一次執行可能需要下載 Rust 套件；預設測試只用本機測試伺服器，不下載模型。也可手動執行 `cargo test --locked downloads_and_resumes_a_pinned_hugging_face_file -- --ignored`，用 [Stories 260K 測試模型](https://huggingface.co/ggml-org/test-model-stories260K) 驗證實際下載與續傳（單檔約 1.2 MB）。
+
+硬體偵測與記憶體評估、桌面介面、開機自動執行、完整下載佇列與磁碟空間預檢尚未實作。Qwen4-35B-A3B 範例已核對清單中的來源資訊，但尚未下載完整模型或驗證引擎相容性、MTP 配對及硬體需求。
 
 ## 設定檔更新路徑
 
@@ -33,6 +35,7 @@ https://raw.githubusercontent.com/palitmkt/ez-ai-llm/main/config/models.json
 |---|---|
 | [docs/DECISIONS.md](docs/DECISIONS.md) | 44 個產品/技術決策的完整記錄（开发蓝图） |
 | [docs/MODEL-CATALOG-SOP.md](docs/MODEL-CATALOG-SOP.md) | 模型目錄維護 SOP：AI 研究新模型 → 人工审核 → 产出设定档片段 |
+| [docs/ENGINE.md](docs/ENGINE.md) | Windows x64 引擎版本、安裝方式與實機測試 |
 | [config/models-qwen4-35b.json](config/models-qwen4-35b.json) | Qwen4-35B-A3B 模型清單範例（23 個量化版本，尚未驗證為可下載的正式清單） |
 
 ## 授权
