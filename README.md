@@ -13,9 +13,11 @@
 
 ## 目前狀態
 
-已完成第一個 Rust 模組：模型清單解析器。它會離線對照 JSON Schema，並檢查模型與量化版本 ID、檔案路徑、下載來源、分卷及大小加總。下載、引擎管理與桌面介面尚未實作。
+已完成模型清單解析器與單檔下載器。下載器只接受清單中具有固定版本與 SHA-256 的 Hugging Face 檔案，將檔案存到指定資料夾的 `models/<模型 ID>/`，並保留原始分卷檔名。下載中會回報進度；中斷後可用暫存檔續傳。檔案大小與 SHA-256 都符合清單才會轉成正式檔案。
 
-在專案根目錄執行 `cargo test --locked` 可驗證解析器。第一次執行可能需要下載 Rust 套件，但測試不會下載模型。Qwen4-35B-A3B 範例的網址和 SHA-256 已對照同一個 Hugging Face commit 的檔案清單；實際下載校驗、引擎相容性、MTP 配對和硬體需求尚未測試。
+執行 `cargo test --locked` 可驗證解析器與下載器。第一次執行可能需要下載 Rust 套件；預設測試只用本機測試伺服器，不下載模型。也可手動執行 `cargo test --locked downloads_and_resumes_a_pinned_hugging_face_file -- --ignored`，用 [Stories 260K 測試模型](https://huggingface.co/ggml-org/test-model-stories260K) 驗證實際下載與續傳（單檔約 1.2 MB）。
+
+桌面介面、完整下載佇列、磁碟空間預檢與引擎管理尚未實作。Qwen4-35B-A3B 範例已核對清單中的來源資訊，但尚未下載完整模型或驗證引擎相容性、MTP 配對及硬體需求。
 
 ## 設定檔更新路徑
 
