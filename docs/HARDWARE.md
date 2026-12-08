@@ -18,7 +18,7 @@ CUDA 13.5 候選需要驅動回報足夠的 CUDA 版本，且 GPU 算力版本�
 | 🟡 黃 | 要降低 context、可能需要部分卸載，或硬體／模型資料不足。 |
 | 🔴 紅 | 此目標下連權重或較小 context 的需求都超過扣除預留量後的預算；不代表其他後端一定不能跑。 |
 
-`TextModel::from_catalog()` 只加總主模型分卷。目前 Qwen4 範例沒有經過實測的記憶體規格，因此不會用舊的 VRAM 建議值判定綠燈。每張 GPU 獨立估算，未估算多卡合併。記憶體頻寬、儲存裝置類型、macOS 硬體偵測、UI 顯示和 GPU 裝置切換尚未實作。
+`TextModel::from_catalog()` 只加總主模型分卷。目前 Qwen4 範例沒有經過實測的記憶體規格，因此不會用舊的 VRAM 建議值判定綠燈。每張 GPU 獨立估算，未估算多卡合併。記憶體頻寬、儲存裝置類型、macOS 硬體偵測、GPU 裝置切換尚未實作。桌面介面已能顯示硬體快照，並選擇推理後端。
 
 ```sh
 cargo test --locked --test hardware -- --nocapture

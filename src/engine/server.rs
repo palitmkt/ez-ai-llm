@@ -148,6 +148,11 @@ impl RunningServer {
         &self.api_key
     }
 
+    /// Reports whether the managed child process is still alive.
+    pub fn is_running(&mut self) -> Result<bool, ServerError> {
+        Ok(self.child.try_wait()?.is_none())
+    }
+
     pub fn stop(&mut self) -> Result<(), ServerError> {
         if self.child.try_wait()?.is_none() {
             if let Err(error) = self.child.kill()

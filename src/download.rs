@@ -84,23 +84,14 @@ impl ModelDownloader {
         file_path: &str,
         mut progress: impl FnMut(DownloadProgress),
     ) -> Result<DownloadOutcome, DownloadError> {
-        let model = catalog.model(model_id).ok_or(DownloadError::UnknownFile)?;
-        let file = model
-            .variant(variant_id)
-            .and_then(|variant| variant.files.iter().find(|file| file.path == file_path))
-            .ok_or(DownloadError::UnknownFile)?;
-        let checksum = file
-            .sha256
-            .as_deref()
-            .filter(|_| model.repo_revision.is_some())
-            .ok_or(DownloadError::UnverifiedSource)?;
+        let (file, checksum) = verified_source(catalog, model_id, variant_id, file_path)?;
         let mut destination = root.canonicalize()?;
         if !destination.is_dir() {
             return Err(DownloadError::UnsafePath(destination));
         }
         // These components came from an immutable, successfully parsed catalog.
         let mut parts = file.path.split('/').peekable();
-        for component in ["models", &model.id] {
+        for component in ["models", model_id] {
             destination.push(component);
             ensure_directory(&destination)?;
         }
@@ -119,6 +110,57 @@ impl ModelDownloader {
             &mut progress,
         )
     }
+}
+
+fn verified_source<'a>(
+    catalog: &'a Catalog,
+    model_id: &str,
+    variant_id: &str,
+    file_path: &str,
+) -> Result<(&'a crate::catalog::ModelFile, &'a str), DownloadError> {
+    let model = catalog.model(model_id).ok_or(DownloadError::UnknownFile)?;
+    let file = model
+        .variant(variant_id)
+        .and_then(|variant| variant.files.iter().find(|file| file.path == file_path))
+        .ok_or(DownloadError::UnknownFile)?;
+    let checksum = file
+        .sha256
+        .as_deref()
+        .filter(|_| model.repo_revision.is_some())
+        .ok_or(DownloadError::UnverifiedSource)?;
+    Ok((file, checksum))
+}
+
+/// Recheck a published model file without creating directories or using the network.
+pub fn verify_model_file(
+    root: &Path,
+    catalog: &Catalog,
+    model_id: &str,
+    variant_id: &str,
+    file_path: &str,
+) -> Result<bool, DownloadError> {
+    let (file, checksum) = verified_source(catalog, model_id, variant_id, file_path)?;
+    let mut path = root.canonicalize()?;
+    let (dirs, name) = file.path.rsplit_once('/').unwrap_or(("", &file.path));
+    for dir in ["models", model_id]
+        .into_iter()
+        .chain(dirs.split('/').filter(|dir| !dir.is_empty()))
+    {
+        path.push(dir);
+        match fs::symlink_metadata(&path) {
+            Ok(meta) if meta.is_dir() && !is_link(&meta) => (),
+            Ok(_) => return Err(DownloadError::UnsafePath(path)),
+            Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(false),
+            Err(error) => return Err(error.into()),
+        }
+    }
+    path.push(name);
+    if file_length(&path)? != Some(file.size_bytes) {
+        return Ok(false);
+    }
+    let mut buf = vec![0; 256 * 1024];
+    Ok(hash_file(&path, file.size_bytes, &mut buf)?
+        .is_some_and(|hash| matches_hash(hash, checksum)))
 }
 
 pub(crate) fn download_client(allowed: fn(&Url) -> bool) -> Result<Client, DownloadError> {

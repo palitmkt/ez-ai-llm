@@ -1,0 +1,10 @@
+{
+  "name": "ez-ai-llm-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.15.0",
+  "scripts": { "dev": "vite", "build": "vite build", "test": "node --test", "tauri": "tauri" },
+  "dependencies": { "@tauri-apps/api": "2.13.0", "vue": "3.5.47" },
+  "devDependencies": { "@tauri-apps/cli": "2.13.0", "@vitejs/plugin-vue": "6.1.1", "vite": "7.3.8" }
+}
