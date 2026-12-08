@@ -1,0 +1,168 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ez-ai-llm Model Catalog",
+  "description": "模型设定档格式定义。程式依此格式解析 models.json。",
+  "type": "object",
+  "required": ["schema_version", "models"],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "description": "设定档格式版本。程式遇到不相容版本时提示更新。"
+    },
+    "changelog": {
+      "type": "array",
+      "description": "更新日志（最新在前），供更新提示显示。",
+      "items": {
+        "type": "object",
+        "required": ["version", "date", "summary"],
+        "properties": {
+          "version": { "type": "string" },
+          "date": { "type": "string", "format": "date" },
+          "summary": { "type": "string" },
+          "changes": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/model" }
+    }
+  },
+  "definitions": {
+    "model": {
+      "type": "object",
+      "required": ["id", "display_name", "repo", "capabilities", "variants"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "唯一 ID（kebab-case），用于资料夹名称与设定引用。"
+        },
+        "display_name": { "type": "string" },
+        "family": { "type": "string", "description": "模型系列（如 qwen4），用于分类。" },
+        "description": {
+          "type": "object",
+          "description": "多语模型描述（五语各一）。",
+          "properties": {
+            "zh-TW": { "type": "string" },
+            "zh-CN": { "type": "string" },
+            "en": { "type": "string" },
+            "ja": { "type": "string" },
+            "ko": { "type": "string" }
+          }
+        },
+        "repo": {
+          "type": "string",
+          "description": "HuggingFace 仓库（publisher/model）。"
+        },
+        "repo_revision": {
+          "type": "string",
+          "description": "钉住的 commit SHA，避免仓库变动导致 URL 失效。"
+        },
+        "license": { "type": "string" },
+        "capabilities": {
+          "type": "object",
+          "required": ["chat"],
+          "properties": {
+            "chat": { "type": "boolean" },
+            "vision": { "type": "boolean", "description": "多模态看图（需要 mmproj）。" },
+            "thinking": { "type": "boolean" },
+            "agent": { "type": "boolean" },
+            "audio": { "type": "boolean" }
+          }
+        },
+        "engine_requirement": {
+          "type": "object",
+          "properties": {
+            "engine": { "type": "string", "enum": ["llama.cpp"] },
+            "min_version": {
+              "type": "string",
+              "description": "最低引擎版本（如 b5000）。不确定时留空，不要猜。"
+            },
+            "notes": { "type": "string" }
+          }
+        },
+        "default_context": {
+          "type": "integer",
+          "description": "预设上下文长度（保守值，非模型上限）。"
+        },
+        "max_context": { "type": "integer", "description": "模型原生最大上下文。" },
+        "context_note": { "type": "string" },
+        "sampling": {
+          "type": "object",
+          "description": "官方建议采样参数（思考/非思考两组）。",
+          "properties": {
+            "thinking": { "$ref": "#/definitions/samplingParams" },
+            "non_thinking": { "$ref": "#/definitions/samplingParams" },
+            "reasoning_effort_options": { "type": "array", "items": { "type": "string" } },
+            "default_reasoning_effort": { "type": "string" }
+          }
+        },
+        "variants": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/variant" }
+        }
+      }
+    },
+    "samplingParams": {
+      "type": "object",
+      "properties": {
+        "temperature": { "type": "number" },
+        "top_p": { "type": "number" },
+        "top_k": { "type": "integer" },
+        "min_p": { "type": "number" },
+        "presence_penalty": { "type": "number" },
+        "repetition_penalty": { "type": "number" }
+      }
+    },
+    "variant": {
+      "type": "object",
+      "required": ["id", "name", "quantization", "total_size_bytes", "files"],
+      "properties": {
+        "id": { "type": "string", "description": "量化版本 ID（如 UD-Q4_K_M）。" },
+        "name": { "type": "string" },
+        "description": {
+          "type": "object",
+          "description": "多语量化说明。",
+          "properties": {
+            "zh-TW": { "type": "string" },
+            "zh-CN": { "type": "string" },
+            "en": { "type": "string" },
+            "ja": { "type": "string" },
+            "ko": { "type": "string" }
+          }
+        },
+        "quantization": { "type": "string" },
+        "total_size_bytes": { "type": "integer", "description": "该版本所有档案位元组总和。" },
+        "vram_recommendation_gb": {
+          "type": ["integer", "null"],
+          "description": "VRAM 建议值（需标注假设；不确定填 null）。"
+        },
+        "requires_engine_min": { "type": ["string", "null"] },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/file" }
+        }
+      }
+    },
+    "file": {
+      "type": "object",
+      "required": ["path", "url", "size_bytes", "role"],
+      "properties": {
+        "path": { "type": "string", "description": "仓库内相对路径。" },
+        "url": { "type": "string", "format": "uri" },
+        "size_bytes": { "type": "integer" },
+        "sha256": {
+          "type": ["string", "null"],
+          "description": "SHA256（LFS ETag）。非 64 字元时填 null。"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["model", "mmproj", "mtp"],
+          "description": "model=主档分卷；mmproj=多模态投影；mtp=推測解码头（仅人工验证后使用）。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1023 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "id": "qwen4-35b-a3b",
+      "display_name": "Qwen4-35B-A3B",
+      "family": "qwen4",
+      "description": {
+        "zh-TW": "阿里 Qwen4 系列 35B MoE 模型（3B 啟動參數），原生 1M 上下文，支援圖片/文字輸入。40 層、256 專家、MTP 推測解碼。",
+        "zh-CN": "阿里 Qwen4 系列 35B MoE 模型（3B 激活参数），原生 1M 上下文，支持图片/文字输入。40 层、256 专家、MTP 推测解码。",
+        "en": "Alibaba Qwen4 series 35B MoE model (3B active params), native 1M context, supports image/text input. 40 layers, 256 experts, MTP speculative decoding.",
+        "ja": "Alibaba Qwen4シリーズ 35B MoEモデル（3Bアクティブパラメータ）、ネイティブ1Mコンテキスト、画像/テキスト入力対応。40層、256エキスパート、MTP推測デコーディング。",
+        "ko": "Alibaba Qwen4 시리즈 35B MoE 모델(3B 활성 파라미터), 네이티브 1M 컨텍스트, 이미지/텍스트 입력 지원. 40 layers, 256 experts, MTP 추론 디코딩."
+      },
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "license": "apache-2.0",
+      "capabilities": {
+        "chat": true,
+        "vision": true,
+        "thinking": true,
+        "agent": true,
+        "audio": false
+      },
+      "engine_requirement": {
+        "engine": "llama.cpp",
+        "min_version": "b5000",
+        "notes": "Qwen4 使用 Gated DeltaNet 混合架構，舊版 llama.cpp 會拒絕載入"
+      },
+      "default_context": 32768,
+      "max_context": 1048576,
+      "context_note": "Qwen4 只有約 1/4 的層需要 KV 快取，長上下文的顯存開銷比一般模型低",
+      "sampling": {
+        "thinking": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0
+        },
+        "non_thinking": {
+          "temperature": 0.7,
+          "top_p": 0.8,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 1.5,
+          "repetition_penalty": 1.0
+        },
+        "reasoning_effort_options": [
+          "xhigh",
+          "high",
+          "low",
+          "off"
+        ],
+        "default_reasoning_effort": "high"
+      },
+      "variants": [
+        {
+          "id": "UD-IQ1_S",
+          "name": "Qwen4-35B-A3B-UD-IQ1_S",
+          "description": {
+            "zh-TW": "最低記憶版，幾乎全放記憶體",
+            "zh-CN": "最低记忆版，几乎全放内存",
+            "en": "Lowest memory variant, almost entirely in system RAM",
+            "ja": "最小メモリ版、ほぼすべてRAM",
+            "ko": "최소 메모리 버전, 대부분 RAM"
+          },
+          "quantization": "UD-IQ1_S",
+          "total_size_bytes": 22171617824,
+          "vram_recommendation_gb": 6,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+              "size_bytes": 9752076384,
+              "sha256": "fa044d4bcf639e48711a706a742d03b1b6cea05f262b92975ddb5d1e56429c0f",
+              "role": "model"
+            },
+            {
+              "path": "UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "9d2e275bfd591de4bf51adaa908c8c90977877d1fa88918c3b2ebcb648e9aae5",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-IQ1_M",
+          "name": "Qwen4-35B-A3B-UD-IQ1_M",
+          "description": {
+            "zh-TW": "最低記憶版",
+            "zh-CN": "最低记忆版",
+            "en": "Lowest memory variant",
+            "ja": "最小メモリ版",
+            "ko": "최소 메모리 버전"
+          },
+          "quantization": "UD-IQ1_M",
+          "total_size_bytes": 23245359648,
+          "vram_recommendation_gb": 7,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-IQ1_M/Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ1_M/Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf",
+              "size_bytes": 10825818208,
+              "sha256": "9776b58518c83c97b40029b680e14068d27e9d9c83848fa255578f73fa8f3296",
+              "role": "model"
+            },
+            {
+              "path": "UD-IQ1_M/Qwen4-35B-A3B-UD-IQ1_M-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ1_M/Qwen4-35B-A3B-UD-IQ1_M-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "9d2e275bfd591de4bf51adaa908c8c90977877d1fa88918c3b2ebcb648e9aae5",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-IQ2_XXS",
+          "name": "Qwen4-35B-A3B-UD-IQ2_XXS",
+          "description": {
+            "zh-TW": "極省記憶版，畫質損失明顯",
+            "zh-CN": "极省记忆版，画质损失明显",
+            "en": "Ultra-low memory variant, noticeable quality loss",
+            "ja": "極省メモリ版、画質低下が目立つ",
+            "ko": "초저메모리 버전, 화질 손실 뚜렷"
+          },
+          "quantization": "UD-IQ2_XXS",
+          "total_size_bytes": 24296065568,
+          "vram_recommendation_gb": 8,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+              "size_bytes": 11876524128,
+              "sha256": "a81cb1fda88b5be551f7d74a9709597fc6788ff68b4ff81a3c7f608a269efa44",
+              "role": "model"
+            },
+            {
+              "path": "UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "9d2e275bfd591de4bf51adaa908c8c90977877d1fa88918c3b2ebcb648e9aae5",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-IQ2_XS",
+          "name": "Qwen4-35B-A3B-UD-IQ2_XS",
+          "description": {
+            "zh-TW": "極省記憶版",
+            "zh-CN": "极省记忆版",
+            "en": "Ultra-low memory variant",
+            "ja": "極省メモリ版",
+            "ko": "초저메모리 버전"
+          },
+          "quantization": "UD-IQ2_XS",
+          "total_size_bytes": 25373649440,
+          "vram_recommendation_gb": 9,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-IQ2_XS/Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ2_XS/Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf",
+              "size_bytes": 12954108000,
+              "sha256": "860cfc577441223fa0985b3daf98f308c07d5e9ca61912f7fa382dc47280120c",
+              "role": "model"
+            },
+            {
+              "path": "UD-IQ2_XS/Qwen4-35B-A3B-UD-IQ2_XS-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ2_XS/Qwen4-35B-A3B-UD-IQ2_XS-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "9d2e275bfd591de4bf51adaa908c8c90977877d1fa88918c3b2ebcb648e9aae5",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-IQ2_S",
+          "name": "Qwen4-35B-A3B-UD-IQ2_S",
+          "description": {
+            "zh-TW": "省記憶版",
+            "zh-CN": "省记忆版",
+            "en": "Low memory variant",
+            "ja": "省メモリ版",
+            "ko": "저메모리 버전"
+          },
+          "quantization": "UD-IQ2_S",
+          "total_size_bytes": 26439617056,
+          "vram_recommendation_gb": 10,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-IQ2_S/Qwen4-35B-A3B-UD-IQ2_S-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ2_S/Qwen4-35B-A3B-UD-IQ2_S-00001-of-00002.gguf",
+              "size_bytes": 14020075616,
+              "sha256": "f87595ab73fe964328e0616ab3626d41c0eea821e9ab75dba6b9067e8549042f",
+              "role": "model"
+            },
+            {
+              "path": "UD-IQ2_S/Qwen4-35B-A3B-UD-IQ2_S-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ2_S/Qwen4-35B-A3B-UD-IQ2_S-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "9d2e275bfd591de4bf51adaa908c8c90977877d1fa88918c3b2ebcb648e9aae5",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-IQ2_M",
+          "name": "Qwen4-35B-A3B-UD-IQ2_M",
+          "description": {
+            "zh-TW": "省記憶版，品質稍好",
+            "zh-CN": "省记忆版，品质稍好",
+            "en": "Low memory variant, slightly better quality",
+            "ja": "省メモリ版、品質やや良好",
+            "ko": "저메모리 버전, 품질 약간 좋음"
+          },
+          "quantization": "UD-IQ2_M",
+          "total_size_bytes": 27512277536,
+          "vram_recommendation_gb": 11,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf",
+              "size_bytes": 15092736096,
+              "sha256": "3046383eebdd165452a8bd23a368c8ea9903cb3c8bc6560757e5ab5f8ba7d555",
+              "role": "model"
+            },
+            {
+              "path": "UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "9d2e275bfd591de4bf51adaa908c8c90977877d1fa88918c3b2ebcb648e9aae5",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q2_K_XL",
+          "name": "Qwen4-35B-A3B-UD-Q2_K_XL",
+          "description": {
+            "zh-TW": "K-quant 極省版",
+            "zh-CN": "K-quant 极省版",
+            "en": "K-quant ultra-low variant",
+            "ja": "K-quant 極省版",
+            "ko": "K-quant 초저메모리"
+          },
+          "quantization": "UD-Q2_K_XL",
+          "total_size_bytes": 28581079584,
+          "vram_recommendation_gb": 9,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-Q2_K_XL/Qwen4-35B-A3B-UD-Q2_K_XL-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q2_K_XL/Qwen4-35B-A3B-UD-Q2_K_XL-00001-of-00002.gguf",
+              "size_bytes": 16161538144,
+              "sha256": "adf99a16784aa0f8158ca537f01b90b09057294762830a53178fa6c8b3a21011",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q2_K_XL/Qwen4-35B-A3B-UD-Q2_K_XL-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q2_K_XL/Qwen4-35B-A3B-UD-Q2_K_XL-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "9d2e275bfd591de4bf51adaa908c8c90977877d1fa88918c3b2ebcb648e9aae5",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-IQ3_XXS",
+          "name": "Qwen4-35B-A3B-UD-IQ3_XXS",
+          "description": {
+            "zh-TW": "3bit 極省版",
+            "zh-CN": "3bit 极省版",
+            "en": "3-bit ultra-low variant",
+            "ja": "3bit 極省版",
+            "ko": "3bit 초저메모리"
+          },
+          "quantization": "UD-IQ3_XXS",
+          "total_size_bytes": 29634505248,
+          "vram_recommendation_gb": 11,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+              "size_bytes": 17214963808,
+              "sha256": "cae803d32f4e3628129362888b10afc949d17143011f774c8c55352ca8a8f45a",
+              "role": "model"
+            },
+            {
+              "path": "UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "9d2e275bfd591de4bf51adaa908c8c90977877d1fa88918c3b2ebcb648e9aae5",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-IQ3_S",
+          "name": "Qwen4-35B-A3B-UD-IQ3_S",
+          "description": {
+            "zh-TW": "3bit 省記憶版",
+            "zh-CN": "3bit 省记忆版",
+            "en": "3-bit low memory variant",
+            "ja": "3bit 省メモリ版",
+            "ko": "3bit 저메모리"
+          },
+          "quantization": "UD-IQ3_S",
+          "total_size_bytes": 30708476448,
+          "vram_recommendation_gb": 13,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-IQ3_S/Qwen4-35B-A3B-UD-IQ3_S-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ3_S/Qwen4-35B-A3B-UD-IQ3_S-00001-of-00002.gguf",
+              "size_bytes": 18288935008,
+              "sha256": "d9575af70acfe721bcb90f2435d56cac90c6348495c66f97f6ff42b53a91aa22",
+              "role": "model"
+            },
+            {
+              "path": "UD-IQ3_S/Qwen4-35B-A3B-UD-IQ3_S-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ3_S/Qwen4-35B-A3B-UD-IQ3_S-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "9d2e275bfd591de4bf51adaa908c8c90977877d1fa88918c3b2ebcb648e9aae5",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q3_K_XL",
+          "name": "Qwen4-35B-A3B-UD-Q3_K_XL",
+          "description": {
+            "zh-TW": "K-quant 省記憶版",
+            "zh-CN": "K-quant 省记忆版",
+            "en": "K-quant low memory variant",
+            "ja": "K-quant 省メモリ版",
+            "ko": "K-quant 저메모리"
+          },
+          "quantization": "UD-Q3_K_XL",
+          "total_size_bytes": 31780284960,
+          "vram_recommendation_gb": 12,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+              "size_bytes": 19360743520,
+              "sha256": "dbefcbc1daf5a4c953fb000ba26feb951bc067eb4fd0aa44c7b98f0b2f5184bc",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "9d2e275bfd591de4bf51adaa908c8c90977877d1fa88918c3b2ebcb648e9aae5",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-IQ4_XS",
+          "name": "Qwen4-35B-A3B-UD-IQ4_XS",
+          "description": {
+            "zh-TW": "4bit 省記憶版",
+            "zh-CN": "4bit 省记忆版",
+            "en": "4-bit low memory variant",
+            "ja": "4bit 省メモリ版",
+            "ko": "4bit 저메모리"
+          },
+          "quantization": "UD-IQ4_XS",
+          "total_size_bytes": 32935823904,
+          "vram_recommendation_gb": 14,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+              "size_bytes": 20516282464,
+              "sha256": "1fa83203097f10d5313a9b5916466b0dfef294a4cdd767b59c6c8d7ceec64406",
+              "role": "model"
+            },
+            {
+              "path": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "9d2e275bfd591de4bf51adaa908c8c90977877d1fa88918c3b2ebcb648e9aae5",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-IQ4_NL",
+          "name": "Qwen4-35B-A3B-UD-IQ4_NL",
+          "description": {
+            "zh-TW": "4bit 均衡版",
+            "zh-CN": "4bit 均衡版",
+            "en": "4-bit balanced variant",
+            "ja": "4bit バランス版",
+            "ko": "4bit 균형 버전"
+          },
+          "quantization": "UD-IQ4_NL",
+          "total_size_bytes": 34001308192,
+          "vram_recommendation_gb": 15,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-IQ4_NL/Qwen4-35B-A3B-UD-IQ4_NL-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_NL/Qwen4-35B-A3B-UD-IQ4_NL-00001-of-00002.gguf",
+              "size_bytes": 21581766752,
+              "sha256": "3fb2350599227e30759d4a042433d7a52742cd684faa88a32502ff6d98e69642",
+              "role": "model"
+            },
+            {
+              "path": "UD-IQ4_NL/Qwen4-35B-A3B-UD-IQ4_NL-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-IQ4_NL/Qwen4-35B-A3B-UD-IQ4_NL-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "9d2e275bfd591de4bf51adaa908c8c90977877d1fa88918c3b2ebcb648e9aae5",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q4_K_S",
+          "name": "Qwen4-35B-A3B-UD-Q4_K_S",
+          "description": {
+            "zh-TW": "4bit 均衡偏省",
+            "zh-CN": "4bit 均衡偏省",
+            "en": "4-bit balanced, memory-leaning",
+            "ja": "4bit バランス重視・省メモリ",
+            "ko": "4bit 균형, 메모리 절약"
+          },
+          "quantization": "UD-Q4_K_S",
+          "total_size_bytes": 36653479936,
+          "vram_recommendation_gb": 14,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-Q4_K_S/Qwen4-35B-A3B-UD-Q4_K_S-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_S/Qwen4-35B-A3B-UD-Q4_K_S-00001-of-00002.gguf",
+              "size_bytes": 22655508576,
+              "sha256": "4bedb64b02ce998e45a7b7599bb61be3264b9bf782d7a303db4e4c51ffb7dbc9",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q4_K_S/Qwen4-35B-A3B-UD-Q4_K_S-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_S/Qwen4-35B-A3B-UD-Q4_K_S-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "9d2e275bfd591de4bf51adaa908c8c90977877d1fa88918c3b2ebcb648e9aae5",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            },
+            {
+              "path": "MTP/mtp-Qwen4-35B-A3B-Q4_K.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/mtp-Qwen4-35B-A3B-Q4_K.gguf",
+              "size_bytes": 1578429920,
+              "sha256": "34286da984c6e720c0cbcc18e635d20dd8fb7236e7673e542a19a3ab24bf0846",
+              "role": "mtp"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q4_K_M",
+          "name": "Qwen4-35B-A3B-UD-Q4_K_M",
+          "description": {
+            "zh-TW": "4bit 均衡版（推薦）",
+            "zh-CN": "4bit 均衡版（推荐）",
+            "en": "4-bit balanced variant (recommended)",
+            "ja": "4bit バランス版（推奨）",
+            "ko": "4bit 균형 버전（추천）"
+          },
+          "quantization": "UD-Q4_K_M",
+          "total_size_bytes": 37662300160,
+          "vram_recommendation_gb": 16,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+              "size_bytes": 23664328800,
+              "sha256": "1a9ab5192b6b4480e3317166890948a46504ebfdadcd07cdb2cd346a51d1dd60",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "9d2e275bfd591de4bf51adaa908c8c90977877d1fa88918c3b2ebcb648e9aae5",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            },
+            {
+              "path": "MTP/mtp-Qwen4-35B-A3B-Q4_K.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/mtp-Qwen4-35B-A3B-Q4_K.gguf",
+              "size_bytes": 1578429920,
+              "sha256": "34286da984c6e720c0cbcc18e635d20dd8fb7236e7673e542a19a3ab24bf0846",
+              "role": "mtp"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q4_K_XL",
+          "name": "Qwen4-35B-A3B-UD-Q4_K_XL",
+          "description": {
+            "zh-TW": "4bit 高品質版",
+            "zh-CN": "4bit 高品质版",
+            "en": "4-bit high quality variant",
+            "ja": "4bit 高品質版",
+            "ko": "4bit 고품질"
+          },
+          "quantization": "UD-Q4_K_XL",
+          "total_size_bytes": 38717077504,
+          "vram_recommendation_gb": 17,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+              "size_bytes": 24719106144,
+              "sha256": "a0192870d6689fe81c6ffe8d2789aa44880e56b600226ca1616dd1764e8b0a4c",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "9d2e275bfd591de4bf51adaa908c8c90977877d1fa88918c3b2ebcb648e9aae5",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            },
+            {
+              "path": "MTP/mtp-Qwen4-35B-A3B-Q4_K.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/mtp-Qwen4-35B-A3B-Q4_K.gguf",
+              "size_bytes": 1578429920,
+              "sha256": "34286da984c6e720c0cbcc18e635d20dd8fb7236e7673e542a19a3ab24bf0846",
+              "role": "mtp"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q5_K_S",
+          "name": "Qwen4-35B-A3B-UD-Q5_K_S",
+          "description": {
+            "zh-TW": "5bit 均衡版",
+            "zh-CN": "5bit 均衡版",
+            "en": "5-bit balanced variant",
+            "ja": "5bit バランス版",
+            "ko": "5bit 균형 버전"
+          },
+          "quantization": "UD-Q5_K_S",
+          "total_size_bytes": 43843357184,
+          "vram_recommendation_gb": 18,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-Q5_K_S/Qwen4-35B-A3B-UD-Q5_K_S-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q5_K_S/Qwen4-35B-A3B-UD-Q5_K_S-00001-of-00002.gguf",
+              "size_bytes": 25898205792,
+              "sha256": "5b2ef9dd32f00bf01accbb104236dbe93b6aaccfa22ba7a4660e02292b94cd0f",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q5_K_S/Qwen4-35B-A3B-UD-Q5_K_S-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q5_K_S/Qwen4-35B-A3B-UD-Q5_K_S-00002-of-00002.gguf",
+              "size_bytes": 15360344256,
+              "sha256": "3e52dac7d5ab772e3c59deae2d3555315d1b90e25f035de13905d2f877361471",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            },
+            {
+              "path": "MTP/mtp-Qwen4-35B-A3B-Q5_K.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/mtp-Qwen4-35B-A3B-Q5_K.gguf",
+              "size_bytes": 1685523936,
+              "sha256": "ac70882c44b5e3bf3b4a0cc6e8df2fe8590857c1649d18f8e48058e03a7cfec1",
+              "role": "mtp"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q5_K_M",
+          "name": "Qwen4-35B-A3B-UD-Q5_K_M",
+          "description": {
+            "zh-TW": "5bit 高品質版",
+            "zh-CN": "5bit 高品质版",
+            "en": "5-bit high quality variant",
+            "ja": "5bit 高品質版",
+            "ko": "5bit 고품질"
+          },
+          "quantization": "UD-Q5_K_M",
+          "total_size_bytes": 44962974208,
+          "vram_recommendation_gb": 19,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-Q5_K_M/Qwen4-35B-A3B-UD-Q5_K_M-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q5_K_M/Qwen4-35B-A3B-UD-Q5_K_M-00001-of-00002.gguf",
+              "size_bytes": 27017822816,
+              "sha256": "4e2a22f2134479b2455799264db76e2507498c2aa11b6cf2e5415e27288dc454",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q5_K_M/Qwen4-35B-A3B-UD-Q5_K_M-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q5_K_M/Qwen4-35B-A3B-UD-Q5_K_M-00002-of-00002.gguf",
+              "size_bytes": 15360344256,
+              "sha256": "3e52dac7d5ab772e3c59deae2d3555315d1b90e25f035de13905d2f877361471",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            },
+            {
+              "path": "MTP/mtp-Qwen4-35B-A3B-Q5_K.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/mtp-Qwen4-35B-A3B-Q5_K.gguf",
+              "size_bytes": 1685523936,
+              "sha256": "ac70882c44b5e3bf3b4a0cc6e8df2fe8590857c1649d18f8e48058e03a7cfec1",
+              "role": "mtp"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q5_K_XL",
+          "name": "Qwen4-35B-A3B-UD-Q5_K_XL",
+          "description": {
+            "zh-TW": "5bit 最高品質",
+            "zh-CN": "5bit 最高品质",
+            "en": "5-bit highest quality",
+            "ja": "5bit 最高品質",
+            "ko": "5bit 최고 품질"
+          },
+          "quantization": "UD-Q5_K_XL",
+          "total_size_bytes": 45783788032,
+          "vram_recommendation_gb": 20,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-Q5_K_XL/Qwen4-35B-A3B-UD-Q5_K_XL-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q5_K_XL/Qwen4-35B-A3B-UD-Q5_K_XL-00001-of-00002.gguf",
+              "size_bytes": 27838636640,
+              "sha256": "569e5d341ab9f1fa6d3ee8af7b6be8359ee273ccc105c88f2bc5a6635063a94b",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q5_K_XL/Qwen4-35B-A3B-UD-Q5_K_XL-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q5_K_XL/Qwen4-35B-A3B-UD-Q5_K_XL-00002-of-00002.gguf",
+              "size_bytes": 15360344256,
+              "sha256": "3e52dac7d5ab772e3c59deae2d3555315d1b90e25f035de13905d2f877361471",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            },
+            {
+              "path": "MTP/mtp-Qwen4-35B-A3B-Q5_K.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/mtp-Qwen4-35B-A3B-Q5_K.gguf",
+              "size_bytes": 1685523936,
+              "sha256": "ac70882c44b5e3bf3b4a0cc6e8df2fe8590857c1649d18f8e48058e03a7cfec1",
+              "role": "mtp"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q6_K",
+          "name": "Qwen4-35B-A3B-UD-Q6_K",
+          "description": {
+            "zh-TW": "6bit 高品質版",
+            "zh-CN": "6bit 高品质版",
+            "en": "6-bit high quality variant",
+            "ja": "6bit 高品質版",
+            "ko": "6bit 고품질"
+          },
+          "quantization": "UD-Q6_K",
+          "total_size_bytes": 53646064128,
+          "vram_recommendation_gb": 21,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-Q6_K/Qwen4-35B-A3B-UD-Q6_K-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q6_K/Qwen4-35B-A3B-UD-Q6_K-00001-of-00002.gguf",
+              "size_bytes": 29186981984,
+              "sha256": "17949884750ab87eb28ac1a94d0543c3c93e5536245fbd942e77e61c648ff326",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q6_K/Qwen4-35B-A3B-UD-Q6_K-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q6_K/Qwen4-35B-A3B-UD-Q6_K-00002-of-00002.gguf",
+              "size_bytes": 21760487616,
+              "sha256": "18ed0d069c1a17553b77b778c4d098eb70a3dd6ba869dce52145449e4b24f247",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            },
+            {
+              "path": "MTP/mtp-Qwen4-35B-A3B-Q6_K.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/mtp-Qwen4-35B-A3B-Q6_K.gguf",
+              "size_bytes": 1799311328,
+              "sha256": "db6482e166629f8185a4adb3c6d51d27fe1f1b95e05e0470a3d03513e797e864",
+              "role": "mtp"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q6_K_XL",
+          "name": "Qwen4-35B-A3B-UD-Q6_K_XL",
+          "description": {
+            "zh-TW": "6bit 最高品質",
+            "zh-CN": "6bit 最高品质",
+            "en": "6-bit highest quality",
+            "ja": "6bit 最高品質",
+            "ko": "6bit 최고 품질"
+          },
+          "quantization": "UD-Q6_K_XL",
+          "total_size_bytes": 54910081536,
+          "vram_recommendation_gb": 22,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+              "size_bytes": 30450999392,
+              "sha256": "72e4863b2a89e4a8f012c2b069c5f9fb621b99a0e6d36d80b1319bc0e6ae3db5",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf",
+              "size_bytes": 21760487616,
+              "sha256": "18ed0d069c1a17553b77b778c4d098eb70a3dd6ba869dce52145449e4b24f247",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            },
+            {
+              "path": "MTP/mtp-Qwen4-35B-A3B-Q6_K.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/mtp-Qwen4-35B-A3B-Q6_K.gguf",
+              "size_bytes": 1799311328,
+              "sha256": "db6482e166629f8185a4adb3c6d51d27fe1f1b95e05e0470a3d03513e797e864",
+              "role": "mtp"
+            }
+          ]
+        },
+        {
+          "id": "Q8_0",
+          "name": "Qwen4-35B-A3B-Q8_0",
+          "description": {
+            "zh-TW": "Q8_0 標準版（大顯卡）",
+            "zh-CN": "Q8_0 标准版（大显卡）",
+            "en": "Q8_0 standard variant (large GPU)",
+            "ja": "Q8_0 標準版（大型GPU）",
+            "ko": "Q8_0 표준(대형 GPU)"
+          },
+          "quantization": "Q8_0",
+          "total_size_bytes": 62899320576,
+          "vram_recommendation_gb": 24,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf",
+              "size_bytes": 38232743776,
+              "sha256": "ca96a918227c59dd9b03ddec34444f3251778f4761b4bab598102a8fd723c64b",
+              "role": "model"
+            },
+            {
+              "path": "Q8_0/Qwen4-35B-A3B-Q8_0-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/Q8_0/Qwen4-35B-A3B-Q8_0-00002-of-00002.gguf",
+              "size_bytes": 21760487616,
+              "sha256": "18ed0d069c1a17553b77b778c4d098eb70a3dd6ba869dce52145449e4b24f247",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            },
+            {
+              "path": "MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf",
+              "size_bytes": 2006805984,
+              "sha256": "8d720f35664c75ae60dd4dd459b51b8f3334dd99faa2c04d046af900a8ddc281",
+              "role": "mtp"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q8_K_XL",
+          "name": "Qwen4-35B-A3B-UD-Q8_K_XL",
+          "description": {
+            "zh-TW": "8bit 幾乎無損（大顯卡）",
+            "zh-CN": "8bit 几乎无损（大显卡）",
+            "en": "8-bit near-lossless (large GPU)",
+            "ja": "8bit ほぼ無損（大型GPU）",
+            "ko": "8bit 거의 무손실(대형 GPU)"
+          },
+          "quantization": "UD-Q8_K_XL",
+          "total_size_bytes": 63189940768,
+          "vram_recommendation_gb": 24,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf",
+              "size_bytes": 40530169952,
+              "sha256": "36d17db250d63290e88665217b99f092e6941b711e7c296e51f09e3c8b78adef",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00002-of-00002.gguf",
+              "size_bytes": 21760487616,
+              "sha256": "18ed0d069c1a17553b77b778c4d098eb70a3dd6ba869dce52145449e4b24f247",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "BF16",
+          "name": "Qwen4-35B-A3B-BF16",
+          "description": {
+            "zh-TW": "BF16 原精度（需多卡/大記憶體）",
+            "zh-CN": "BF16 原精度（需多卡/大内存）",
+            "en": "BF16 full precision (multi-GPU / large RAM)",
+            "ja": "BF16 原精度（マルチGPU/大容量RAM）",
+            "ko": "BF16 원정밀(멀티 GPU/대용량 RAM)"
+          },
+          "quantization": "BF16",
+          "total_size_bytes": 117473831136,
+          "vram_recommendation_gb": 48,
+          "requires_engine_min": "b5000",
+          "files": [
+            {
+              "path": "BF16/Qwen4-35B-A3B-BF16-00001-of-00003.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/BF16/Qwen4-35B-A3B-BF16-00001-of-00003.gguf",
+              "size_bytes": 36113704416,
+              "sha256": "db91f140cabfb5555b08a7a137a01a86cb0ea5bc7242408dfb8bcd6b00d80421",
+              "role": "model"
+            },
+            {
+              "path": "BF16/Qwen4-35B-A3B-BF16-00002-of-00003.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/BF16/Qwen4-35B-A3B-BF16-00002-of-00003.gguf",
+              "size_bytes": 35736365888,
+              "sha256": "fec39615d9ec05147c3504cd417d93828f93a6dc65e29e8807876139eacfc0e6",
+              "role": "model"
+            },
+            {
+              "path": "BF16/Qwen4-35B-A3B-BF16-00003-of-00003.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/BF16/Qwen4-35B-A3B-BF16-00003-of-00003.gguf",
+              "size_bytes": 40960917696,
+              "sha256": "f8efd9297b2c440b070d43fd433de4e2004aef82d6ab16e948df2b5ec83625b8",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-F16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf",
+              "size_bytes": 899283200,
+              "sha256": "b1981c2a9f3c3b5ce38a5819ec0b010775fd7699ca04890ff069f11bf3bf15cb",
+              "role": "mmproj"
+            },
+            {
+              "path": "MTP/mtp-Qwen4-35B-A3B-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/MTP/mtp-Qwen4-35B-A3B-BF16.gguf",
+              "size_bytes": 3763559936,
+              "sha256": "b30f2ab0781b2452c87052f20476fe63ebc2de7cb8fdaa04575769ecf0d1bd1d",
+              "role": "mtp"
+            }
+          ]
+        }
+      ],
+      "repo_revision": "252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-08",
+      "summary": "初始版本：新增 Qwen4-35B-A3B（23 個量化版本）",
+      "changes": [
+        "新增 unsloth/Qwen4-35B-A3B-GGUF，含 mmproj 多模態投影與 MTP 加速頭配對"
+      ]
+    }
+  ]
+}
