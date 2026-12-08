@@ -155,7 +155,7 @@
         "size_bytes": { "type": "integer" },
         "sha256": {
           "type": ["string", "null"],
-          "description": "SHA256（LFS ETag）。非 64 字元时填 null。"
+          "description": "檔案內容的 SHA-256（如固定版本的 Git LFS oid）；無可靠來源時填 null。不可用 CDN ETag 代替。"
         },
         "role": {
           "type": "string",

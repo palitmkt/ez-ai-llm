@@ -1,0 +1,12 @@
+[package]
+name = "ez-ai-llm-core"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+jsonschema = { version = "0.33", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"

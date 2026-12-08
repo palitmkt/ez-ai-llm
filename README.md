@@ -13,16 +13,13 @@
 
 ## 目前狀態
 
-🚧 **开发中** — 目前完成的是：
+已完成第一個 Rust 模組：模型清單解析器。它會離線對照 JSON Schema，並檢查模型與量化版本 ID、檔案路徑、下載來源、分卷及大小加總。下載、引擎管理與桌面介面尚未實作。
 
-- ✅ 完整產品决策记录（[docs/DECISIONS.md](docs/DECISIONS.md)）
-- ✅ 模型設定檔格式與 Qwen4-35B-A3B 範例（[config/](config/)）
-- ✅ 模型目錄维护 SOP（[docs/MODEL-CATALOG-SOP.md](docs/MODEL-CATALOG-SOP.md)）
-- ⏳ 程式本体（Tauri + llama.cpp 包装） development 中
+在專案根目錄執行 `cargo test --locked` 可驗證解析器。第一次執行可能需要下載 Rust 套件，但測試不會下載模型。Qwen4-35B-A3B 範例的網址和 SHA-256 已對照同一個 Hugging Face commit 的檔案清單；實際下載校驗、引擎相容性、MTP 配對和硬體需求尚未測試。
 
 ## 設定檔更新路徑
 
-正式設定檔發布位置（程式會自動檢查更新）：
+預定的正式設定檔發布位置（尚未啟用）：
 
 ```
 https://raw.githubusercontent.com/palitmkt/ez-ai-llm/main/config/models.json
@@ -34,7 +31,7 @@ https://raw.githubusercontent.com/palitmkt/ez-ai-llm/main/config/models.json
 |---|---|
 | [docs/DECISIONS.md](docs/DECISIONS.md) | 44 個產品/技術決策的完整記錄（开发蓝图） |
 | [docs/MODEL-CATALOG-SOP.md](docs/MODEL-CATALOG-SOP.md) | 模型目錄維護 SOP：AI 研究新模型 → 人工审核 → 产出设定档片段 |
-| [config/models-qwen4-35b.json](config/models-qwen4-35b.json) | Qwen4-35B-A3B 模型设定档范例（23 个量化版本，含 SHA256） |
+| [config/models-qwen4-35b.json](config/models-qwen4-35b.json) | Qwen4-35B-A3B 模型清單範例（23 個量化版本，尚未驗證為可下載的正式清單） |
 
 ## 授权
 

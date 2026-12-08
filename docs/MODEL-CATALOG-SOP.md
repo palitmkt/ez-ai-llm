@@ -14,9 +14,8 @@
 
 ### 1.1 盘点仓库
 
-- [ ] 用 HuggingFace API 列出所有档案（含子资料夹、分卷）：
-      `https://huggingface.co/api/models/<repo>/tree/main?recursive=true`
-- [ ] **钉住 commit**：记录当前 main 的 commit SHA（设定档 `repo_revision` 栏位），避免仓库后续变动导致 URL 失效
+- [ ] **先固定 commit**：從 `https://huggingface.co/api/models/<repo>` 取得 commit SHA，填入 `repo_revision`。
+- [ ] 用 `https://huggingface.co/api/models/<repo>/tree/<commit>?recursive=true` 列出同一版本的所有檔案（若有分頁，須逐頁讀完）；下載網址也使用 `resolve/<commit>/<path>`，而非 `resolve/main/<path>`。
 - [ ] 读 README：官方建议的采样参数、思考模式用法、引擎版本需求、特殊档案（mmproj/MTP/engram）说明
 
 ### 1.2 档案分类（关键判断）
@@ -35,9 +34,8 @@
 
 ### 1.3 收集校验资讯
 
-- [ ] 每个档案取 **SHA256**：用 `HEAD` 请求 `resolve/main/<path>`，LFS 档案的 ETag 即 SHA256
-      ⚠️ 只接受 64 字元的 ETag；其他格式（如带 `-N` 后缀的多部分 ETag）**不是** SHA256，须改用其他来源验证或标注 `sha256: null`
-- [ ] 记录每个档案的精确位元组大小
+- [ ] 取固定版本樹狀 API 的 `lfs.oid` 作為檔案內容的 **SHA-256**。不可把 `xetHash`、CDN 的 `ETag` 或最外層 Git `oid` 當作檔案內容雜湊。
+- [ ] 記錄每個檔案的精確位元組大小。若無可靠雜湊來源，標註 `sha256: null` 並暫不列入要做完整性驗證的正式清單。
 
 ### 1.4 硬件建议（需标注假设）
 
@@ -77,12 +75,12 @@
 - [ ] 采样参数来自官方文件，非 AI 杜撰
 - [ ] VRAM 建议值的假设已注明或留空
 - [ ] 五语描述品质（繁中/简中/英/日/韩各看一次）
-- [ ] SHA256 来源可靠（LFS ETag 或官方 checksum 档）
+- [ ] SHA-256 來源可靠（固定版本的 `lfs.oid` 或官方校驗檔）。
 
 ## 4. 发布
 
 1. 将新条目合并进 `config/models.json`
-2. 递增设定档 `schema_version` 或模型条目的版本注记
+2. 一般模型更新不變更 `schema_version`；只有格式變更時，才和支援該格式的解析器一起調整。
 3. 在变更日志（`changelog` 栏位或 commit message）写明：新增/修改了哪些模型、验证了什么
 4. push 到 main branch → 程式端透过 raw URL 自动取得
 
@@ -92,7 +90,7 @@
 |---|---|---|
 | 漏抓 mmproj | 多模态模型无法看图 | 分类时显式检查 `mmproj-*` |
 | MTP 档名猜配对 | 输出怪结果或崩溃 | 铁律：人工验证才写 |
-| 用错 ETag 当 SHA256 | 校验永远失败 | 只收 64 字元 ETag |
+| 誤用 CDN ETag 或 Xet 雜湊 | 正常檔案也會校驗失敗 | 使用固定版本的 `lfs.oid` |
 | 引擎版本猜错 | 模型拒绝载入 | 查 llama.cpp release notes 确认架构支援版本 |
 | 分卷只下一半 | 模型无法载入 | 分卷整组下载＋完整性检查 |
 | 简体字混入繁中描述 | 使用者观感差 | 五语描述各自独立审核 |
