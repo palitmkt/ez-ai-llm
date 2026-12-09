@@ -1,0 +1,873 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "id": "qwen4-35b-a3b",
+      "display_name": "Qwen4-35B-A3B",
+      "family": "qwen4",
+      "description": {
+        "zh-TW": "Qwen4 系列 35B MoE 模型，推理時約啟用 3B 參數。下載內容包含影像投影檔；原生上下文上限為 1,048,576 tokens，實際可用長度取決於硬體。",
+        "zh-CN": "Qwen4 系列 35B MoE 模型，推理时约激活 3B 参数。下载包含图像投影文件；原生上下文上限为 1,048,576 tokens，实际可用长度取决于硬件。",
+        "en": "A 35B Qwen4 MoE model with about 3B active parameters. The download includes an image projector. The native context limit is 1,048,576 tokens; the usable context depends on your hardware.",
+        "ja": "約 30 億パラメータが有効になる Qwen4 の 350 億パラメータ MoE モデルです。ダウンロードには画像用のプロジェクターファイルが含まれます。コンテキストの上限は 1,048,576 トークンですが、実際に使える長さはハードウェアによって異なります。",
+        "ko": "약 30억 개의 파라미터가 활성화되는 Qwen4의 350억 파라미터 MoE 모델입니다. 다운로드에 이미지 프로젝터 파일이 포함됩니다. 기본 컨텍스트 한도는 1,048,576토큰이며, 실제로 사용할 수 있는 길이는 하드웨어에 따라 달라집니다."
+      },
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "license": "apache-2.0",
+      "capabilities": {
+        "chat": true,
+        "vision": true,
+        "thinking": true,
+        "agent": false,
+        "audio": false
+      },
+      "engine_requirement": {
+        "engine": "llama.cpp",
+        "min_version": "b13070",
+        "notes": "b13070 是本清單採用的固定版本基準：已核對 Qwen4 實作及投影檔與內建 MTP 相關參數的原始碼，未驗證 Windows 實機推理，也不代表上游最早相容版本。"
+      },
+      "default_context": 32768,
+      "max_context": 1048576,
+      "context_note": "32,768 tokens 為清單起始值，不保證所有硬體皆可使用；1,048,576 tokens 是模型原生上限。",
+      "sampling": {
+        "thinking": {
+          "temperature": 1.0,
+          "top_p": 0.95,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "repetition_penalty": 1.0
+        },
+        "non_thinking": {
+          "temperature": 0.7,
+          "top_p": 0.8,
+          "top_k": 20,
+          "min_p": 0.0,
+          "presence_penalty": 1.5,
+          "repetition_penalty": 1.0
+        },
+        "reasoning_effort_options": [
+          "xhigh",
+          "high",
+          "low",
+          "off"
+        ],
+        "default_reasoning_effort": "high"
+      },
+      "vram_presets": [
+        {
+          "vram_gb": 8,
+          "variant_id": "UD-IQ2_XXS",
+          "min_ram_gb": 36,
+          "backends": ["cuda"],
+          "params": { "ctx_size": 8192, "gpu_layers": 4, "spec_draft_n_max": 2 }
+        },
+        {
+          "vram_gb": 12,
+          "variant_id": "UD-IQ2_S",
+          "min_ram_gb": 34,
+          "backends": ["cuda"],
+          "params": { "ctx_size": 8192, "gpu_layers": 16, "spec_draft_n_max": 2 }
+        },
+        {
+          "vram_gb": 16,
+          "variant_id": "UD-IQ3_XXS",
+          "min_ram_gb": 32,
+          "backends": ["cuda"],
+          "params": { "ctx_size": 16384, "gpu_layers": 22, "spec_draft_n_max": 2 }
+        },
+        {
+          "vram_gb": 24,
+          "variant_id": "UD-Q4_K_M",
+          "min_ram_gb": 32,
+          "backends": ["cuda"],
+          "params": { "ctx_size": 16384, "gpu_layers": 30, "spec_draft_n_max": 2 }
+        },
+        {
+          "vram_gb": 32,
+          "variant_id": "UD-Q4_K_XL",
+          "min_ram_gb": 26,
+          "backends": ["cuda"],
+          "params": { "ctx_size": 32768, "gpu_layers": 42, "spec_draft_n_max": 2 }
+        },
+        {
+          "vram_gb": 64,
+          "variant_id": "UD-Q8_K_XL",
+          "min_ram_gb": 36,
+          "backends": ["cuda"],
+          "params": { "ctx_size": 32768, "gpu_layers": 42, "spec_draft_n_max": 2 }
+        },
+        {
+          "vram_gb": 128,
+          "variant_id": "BF16",
+          "min_ram_gb": 54,
+          "backends": ["cuda"],
+          "params": { "ctx_size": 32768, "gpu_layers": 42, "spec_draft_n_max": 2 }
+        }
+      ],
+      "variants": [
+        {
+          "id": "UD-IQ1_S",
+          "name": "Qwen4-35B-A3B-UD-IQ1_S",
+          "quantization": "UD-IQ1_S",
+          "mtp_embedded": true,
+          "total_size_bytes": 22175156768,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+              "size_bytes": 9752076384,
+              "sha256": "4356054864a5999aabbf931e13198f0c05bc3e9a65f95ab625caa412a2ce25ee",
+              "role": "model"
+            },
+            {
+              "path": "UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-IQ1_M",
+          "name": "Qwen4-35B-A3B-UD-IQ1_M",
+          "quantization": "UD-IQ1_M",
+          "mtp_embedded": true,
+          "total_size_bytes": 23248898592,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-IQ1_M/Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-IQ1_M/Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf",
+              "size_bytes": 10825818208,
+              "sha256": "0853d8fb30bf39283ae641ace1a882db3525618c7a3e08c0dd56c9d4655810fe",
+              "role": "model"
+            },
+            {
+              "path": "UD-IQ1_M/Qwen4-35B-A3B-UD-IQ1_M-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-IQ1_M/Qwen4-35B-A3B-UD-IQ1_M-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-IQ2_XXS",
+          "name": "Qwen4-35B-A3B-UD-IQ2_XXS",
+          "quantization": "UD-IQ2_XXS",
+          "mtp_embedded": true,
+          "total_size_bytes": 24299604512,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+              "size_bytes": 11876524128,
+              "sha256": "a3279790ac5ed52479275f9d7877f473f98261620541184d51a46d4414e2cc3b",
+              "role": "model"
+            },
+            {
+              "path": "UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-IQ2_XS",
+          "name": "Qwen4-35B-A3B-UD-IQ2_XS",
+          "quantization": "UD-IQ2_XS",
+          "mtp_embedded": true,
+          "total_size_bytes": 25377188384,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-IQ2_XS/Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-IQ2_XS/Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf",
+              "size_bytes": 12954108000,
+              "sha256": "790e2aa968be66f52fd0a0c0d34d41f7f4c1695e63bdb6e72212027076a2b155",
+              "role": "model"
+            },
+            {
+              "path": "UD-IQ2_XS/Qwen4-35B-A3B-UD-IQ2_XS-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-IQ2_XS/Qwen4-35B-A3B-UD-IQ2_XS-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-IQ2_S",
+          "name": "Qwen4-35B-A3B-UD-IQ2_S",
+          "quantization": "UD-IQ2_S",
+          "mtp_embedded": true,
+          "total_size_bytes": 26443156000,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-IQ2_S/Qwen4-35B-A3B-UD-IQ2_S-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-IQ2_S/Qwen4-35B-A3B-UD-IQ2_S-00001-of-00002.gguf",
+              "size_bytes": 14020075616,
+              "sha256": "b3564a9210e118b22a3062d741ab28a8e1038f6a94ae9b8e0ae3217cb368f8c4",
+              "role": "model"
+            },
+            {
+              "path": "UD-IQ2_S/Qwen4-35B-A3B-UD-IQ2_S-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-IQ2_S/Qwen4-35B-A3B-UD-IQ2_S-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-IQ2_M",
+          "name": "Qwen4-35B-A3B-UD-IQ2_M",
+          "quantization": "UD-IQ2_M",
+          "mtp_embedded": true,
+          "total_size_bytes": 27515816480,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf",
+              "size_bytes": 15092736096,
+              "sha256": "8d1e8959bfc6d8311ddb67caf71b3334fccff0d74550abccf89b92babd1327cd",
+              "role": "model"
+            },
+            {
+              "path": "UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q2_K_XL",
+          "name": "Qwen4-35B-A3B-UD-Q2_K_XL",
+          "quantization": "UD-Q2_K_XL",
+          "mtp_embedded": true,
+          "total_size_bytes": 28584618528,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-Q2_K_XL/Qwen4-35B-A3B-UD-Q2_K_XL-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q2_K_XL/Qwen4-35B-A3B-UD-Q2_K_XL-00001-of-00002.gguf",
+              "size_bytes": 16161538144,
+              "sha256": "f24fad17c2c44302e95b501338790ab60b71da283e91460c4222a420cf01d406",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q2_K_XL/Qwen4-35B-A3B-UD-Q2_K_XL-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q2_K_XL/Qwen4-35B-A3B-UD-Q2_K_XL-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-IQ3_XXS",
+          "name": "Qwen4-35B-A3B-UD-IQ3_XXS",
+          "quantization": "UD-IQ3_XXS",
+          "mtp_embedded": true,
+          "total_size_bytes": 29638044192,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+              "size_bytes": 17214963808,
+              "sha256": "baf836c679dd4613b4a91948a70e9aa7ca7ce4f5195083f9e46b60b6c0cd9f30",
+              "role": "model"
+            },
+            {
+              "path": "UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-IQ3_S",
+          "name": "Qwen4-35B-A3B-UD-IQ3_S",
+          "quantization": "UD-IQ3_S",
+          "mtp_embedded": true,
+          "total_size_bytes": 30712015392,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-IQ3_S/Qwen4-35B-A3B-UD-IQ3_S-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-IQ3_S/Qwen4-35B-A3B-UD-IQ3_S-00001-of-00002.gguf",
+              "size_bytes": 18288935008,
+              "sha256": "f90fbe8b2910dab37fb5302320f68282c760370834011f3b914f07641f02380b",
+              "role": "model"
+            },
+            {
+              "path": "UD-IQ3_S/Qwen4-35B-A3B-UD-IQ3_S-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-IQ3_S/Qwen4-35B-A3B-UD-IQ3_S-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q3_K_XL",
+          "name": "Qwen4-35B-A3B-UD-Q3_K_XL",
+          "quantization": "UD-Q3_K_XL",
+          "mtp_embedded": true,
+          "total_size_bytes": 31783823904,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf",
+              "size_bytes": 19360743520,
+              "sha256": "8f74f0d5a9dda914c5dc2046249002d529cdbb84155559514921779d68b61810",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-IQ4_XS",
+          "name": "Qwen4-35B-A3B-UD-IQ4_XS",
+          "quantization": "UD-IQ4_XS",
+          "mtp_embedded": true,
+          "total_size_bytes": 32939362848,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+              "size_bytes": 20516282464,
+              "sha256": "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832",
+              "role": "model"
+            },
+            {
+              "path": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-IQ4_NL",
+          "name": "Qwen4-35B-A3B-UD-IQ4_NL",
+          "quantization": "UD-IQ4_NL",
+          "mtp_embedded": true,
+          "total_size_bytes": 34004847136,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-IQ4_NL/Qwen4-35B-A3B-UD-IQ4_NL-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-IQ4_NL/Qwen4-35B-A3B-UD-IQ4_NL-00001-of-00002.gguf",
+              "size_bytes": 21581766752,
+              "sha256": "4bf992f33edca0846495fd2ca4cf2ebd1bebca039447bebeb0d990d816b6d119",
+              "role": "model"
+            },
+            {
+              "path": "UD-IQ4_NL/Qwen4-35B-A3B-UD-IQ4_NL-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-IQ4_NL/Qwen4-35B-A3B-UD-IQ4_NL-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q4_K_S",
+          "name": "Qwen4-35B-A3B-UD-Q4_K_S",
+          "quantization": "UD-Q4_K_S",
+          "mtp_embedded": true,
+          "total_size_bytes": 35078588960,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-Q4_K_S/Qwen4-35B-A3B-UD-Q4_K_S-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q4_K_S/Qwen4-35B-A3B-UD-Q4_K_S-00001-of-00002.gguf",
+              "size_bytes": 22655508576,
+              "sha256": "abc32169ddeeec56f2a246a9372d2456ffe03073b5ef0fd901a9f38fe77f3080",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q4_K_S/Qwen4-35B-A3B-UD-Q4_K_S-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q4_K_S/Qwen4-35B-A3B-UD-Q4_K_S-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q4_K_M",
+          "name": "Qwen4-35B-A3B-UD-Q4_K_M",
+          "quantization": "UD-Q4_K_M",
+          "mtp_embedded": true,
+          "total_size_bytes": 36087409184,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+              "size_bytes": 23664328800,
+              "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q4_K_XL",
+          "name": "Qwen4-35B-A3B-UD-Q4_K_XL",
+          "quantization": "UD-Q4_K_XL",
+          "mtp_embedded": true,
+          "total_size_bytes": 37142186528,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+              "size_bytes": 24719106144,
+              "sha256": "df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+              "size_bytes": 11520258240,
+              "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q5_K_S",
+          "name": "Qwen4-35B-A3B-UD-Q5_K_S",
+          "quantization": "UD-Q5_K_S",
+          "mtp_embedded": true,
+          "total_size_bytes": 42161372192,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-Q5_K_S/Qwen4-35B-A3B-UD-Q5_K_S-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q5_K_S/Qwen4-35B-A3B-UD-Q5_K_S-00001-of-00002.gguf",
+              "size_bytes": 25898205792,
+              "sha256": "e65c5fe755ffb60147fd533a185d310a0a25d09237537dd8081a0d8595401f46",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q5_K_S/Qwen4-35B-A3B-UD-Q5_K_S-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q5_K_S/Qwen4-35B-A3B-UD-Q5_K_S-00002-of-00002.gguf",
+              "size_bytes": 15360344256,
+              "sha256": "936673997e4764f046df6db5b59875c26b2b7cd0dfeb4e369458b02bb9c2f25e",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q5_K_M",
+          "name": "Qwen4-35B-A3B-UD-Q5_K_M",
+          "quantization": "UD-Q5_K_M",
+          "mtp_embedded": true,
+          "total_size_bytes": 43280989216,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-Q5_K_M/Qwen4-35B-A3B-UD-Q5_K_M-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q5_K_M/Qwen4-35B-A3B-UD-Q5_K_M-00001-of-00002.gguf",
+              "size_bytes": 27017822816,
+              "sha256": "c771c1adb2327a9948a272853e727b2e416a2e8f05b1f2dd4dfc73a9cb05db5d",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q5_K_M/Qwen4-35B-A3B-UD-Q5_K_M-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q5_K_M/Qwen4-35B-A3B-UD-Q5_K_M-00002-of-00002.gguf",
+              "size_bytes": 15360344256,
+              "sha256": "936673997e4764f046df6db5b59875c26b2b7cd0dfeb4e369458b02bb9c2f25e",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q5_K_XL",
+          "name": "Qwen4-35B-A3B-UD-Q5_K_XL",
+          "quantization": "UD-Q5_K_XL",
+          "mtp_embedded": true,
+          "total_size_bytes": 44101803040,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-Q5_K_XL/Qwen4-35B-A3B-UD-Q5_K_XL-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q5_K_XL/Qwen4-35B-A3B-UD-Q5_K_XL-00001-of-00002.gguf",
+              "size_bytes": 27838636640,
+              "sha256": "22db74d363c3e30d1c5d6aee2a73cecbf845cb4d072119bafe2b942cd26639a3",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q5_K_XL/Qwen4-35B-A3B-UD-Q5_K_XL-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q5_K_XL/Qwen4-35B-A3B-UD-Q5_K_XL-00002-of-00002.gguf",
+              "size_bytes": 15360344256,
+              "sha256": "936673997e4764f046df6db5b59875c26b2b7cd0dfeb4e369458b02bb9c2f25e",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q6_K",
+          "name": "Qwen4-35B-A3B-UD-Q6_K",
+          "quantization": "UD-Q6_K",
+          "mtp_embedded": true,
+          "total_size_bytes": 51850291744,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-Q6_K/Qwen4-35B-A3B-UD-Q6_K-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q6_K/Qwen4-35B-A3B-UD-Q6_K-00001-of-00002.gguf",
+              "size_bytes": 29186981984,
+              "sha256": "7a514ffeccea084e8e3713aac9b63f0df1d14c39b2aa806b845ae2645d4d550a",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q6_K/Qwen4-35B-A3B-UD-Q6_K-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q6_K/Qwen4-35B-A3B-UD-Q6_K-00002-of-00002.gguf",
+              "size_bytes": 21760487616,
+              "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q6_K_XL",
+          "name": "Qwen4-35B-A3B-UD-Q6_K_XL",
+          "quantization": "UD-Q6_K_XL",
+          "mtp_embedded": true,
+          "total_size_bytes": 53114309152,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+              "size_bytes": 30450999392,
+              "sha256": "106ea147064cf7844dd3c078c294542cdf71280bb71cd9fed33a3cfebbf41f33",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q6_K_XL/Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf",
+              "size_bytes": 21760487616,
+              "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "Q8_0",
+          "name": "Qwen4-35B-A3B-Q8_0",
+          "quantization": "Q8_0",
+          "mtp_embedded": true,
+          "total_size_bytes": 60896053536,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf",
+              "size_bytes": 38232743776,
+              "sha256": "6c05843b3969dfe5cddd363859390cbd3c945442feee71928c03a15ac539ba04",
+              "role": "model"
+            },
+            {
+              "path": "Q8_0/Qwen4-35B-A3B-Q8_0-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/Q8_0/Qwen4-35B-A3B-Q8_0-00002-of-00002.gguf",
+              "size_bytes": 21760487616,
+              "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "UD-Q8_K_XL",
+          "name": "Qwen4-35B-A3B-UD-Q8_K_XL",
+          "quantization": "UD-Q8_K_XL",
+          "mtp_embedded": true,
+          "total_size_bytes": 63193479712,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf",
+              "size_bytes": 40530169952,
+              "sha256": "30782cc438e6bf541166a1794252426276413fcb038ad1acd742ebc543011ee8",
+              "role": "model"
+            },
+            {
+              "path": "UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00002-of-00002.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00002-of-00002.gguf",
+              "size_bytes": 21760487616,
+              "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        },
+        {
+          "id": "BF16",
+          "name": "Qwen4-35B-A3B-BF16",
+          "quantization": "BF16",
+          "mtp_embedded": true,
+          "total_size_bytes": 113713810144,
+          "vram_recommendation_gb": null,
+          "files": [
+            {
+              "path": "BF16/Qwen4-35B-A3B-BF16-00001-of-00003.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/BF16/Qwen4-35B-A3B-BF16-00001-of-00003.gguf",
+              "size_bytes": 36113704416,
+              "sha256": "395c2816afa6350a6ad980d892c562912962d59c3057bde68c186536ead23bf1",
+              "role": "model"
+            },
+            {
+              "path": "BF16/Qwen4-35B-A3B-BF16-00002-of-00003.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/BF16/Qwen4-35B-A3B-BF16-00002-of-00003.gguf",
+              "size_bytes": 35736365888,
+              "sha256": "abb6e4ca93dbed61788cddb2d27e2c9d1f8b75997a86637c54a234b05d79bbb4",
+              "role": "model"
+            },
+            {
+              "path": "BF16/Qwen4-35B-A3B-BF16-00003-of-00003.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/BF16/Qwen4-35B-A3B-BF16-00003-of-00003.gguf",
+              "size_bytes": 40960917696,
+              "sha256": "44bd68cdb9d018921156a0f8616163ca89876c37f61152f8ecb88f6496d11dc9",
+              "role": "model"
+            },
+            {
+              "path": "mmproj-BF16.gguf",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c/mmproj-BF16.gguf",
+              "size_bytes": 902822144,
+              "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+              "role": "mmproj"
+            }
+          ]
+        }
+      ],
+      "repo_revision": "252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.3.0",
+      "date": "2026-12-09",
+      "summary": "Qwen4-35B-A3B：新增七個 CUDA 專屬顯存級距",
+      "changes": [
+        "新增 8、12、16、24、32、64、128 GB 多模態預設，每個級距分別記錄可用 RAM、上下文與固定 GPU 卸載層數；內建 MTP 草稿深度為 2。",
+        "記憶體門檻依固定 GGUF 與 llama.cpp b13070 CUDA 原始碼保守估算，未經 Windows 實機推理驗證。",
+        "結構版本仍為 1，完整保留既有 23 個量化版本、下載路徑、大小與 SHA-256。"
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-09",
+      "summary": "Qwen4-35B-A3B：標記內建 MTP 並加入 BF16 影像投影檔",
+      "changes": [
+        "依 Unsloth 文件為全部 23 個版本標記內建 MTP，不另列外接 MTP 檔。舊清單省略此欄位仍可解析。",
+        "每個版本均納入發布者示範使用的 mmproj-BF16.gguf（902,822,144 位元組）；Unsloth 公布了其中 8 個量化的視覺測試結果。",
+        "保留模型與量化 ID、47 個模型分卷的路徑、大小與 SHA-256。以 b13070 為清單基準，未驗證 Windows 視覺或 MTP 實機推理。"
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-09",
+      "summary": "重新整理 Qwen4-35B-A3B 的文字模型下載清單",
+      "changes": [
+        "保留 23 個版本與原有下載識別，依固定版本重新核對 47 個文字模型分卷的大小與 Git LFS SHA-256，將獨立投影檔和 MTP 檔移出下載清單。",
+        "修正 llama.cpp 相容版本基準，移除無法驗證的單一 VRAM 建議值；硬體方案留在維護資料供人工審核。"
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-08",
+      "summary": "初始版本：新增 Qwen4-35B-A3B（23 個量化版本）",
+      "changes": [
+        "新增 unsloth/Qwen4-35B-A3B-GGUF，含 mmproj 多模態投影與 MTP 加速頭配對",
+        "固定模型下載版本並改用 Hugging Face Git LFS 公布的內容 SHA-256；引擎相容性尚未實測。"
+      ]
+    }
+  ]
+}
