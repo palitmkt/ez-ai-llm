@@ -838,13 +838,19 @@ dependencies = [
 
 [[package]]
 name = "ez-ai-llm"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "ez-ai-llm-core",
+ "reqwest",
  "serde",
+ "serde_json",
+ "sha2 0.10.9",
  "tauri",
  "tauri-build",
+ "tempfile",
+ "windows",
  "windows-sys 0.61.2",
+ "winreg",
 ]
 
 [[package]]

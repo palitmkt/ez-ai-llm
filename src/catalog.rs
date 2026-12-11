@@ -5,7 +5,7 @@ use std::{
     sync::LazyLock,
 };
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
 const SCHEMA_VERSION: u32 = 1;
@@ -147,6 +147,12 @@ fn validate_models(models: &[Model]) -> Result<(), CatalogError> {
                     "duplicate variant ID",
                 ));
             }
+            if variant.mtp_embedded && variant.files.iter().any(|file| file.role == FileRole::Mtp) {
+                return Err(invalid(
+                    format!("{variant_path}/mtp_embedded"),
+                    "an embedded MTP layer cannot ship alongside an external MTP file",
+                ));
+            }
             let size = variant
                 .files
                 .iter()
@@ -158,6 +164,61 @@ fn validate_models(models: &[Model]) -> Result<(), CatalogError> {
                 ));
             }
             validate_files(model, variant, &format!("{variant_path}/files"))?;
+        }
+        validate_presets(model, &path)?;
+    }
+    Ok(())
+}
+
+fn validate_presets(model: &Model, path: &str) -> Result<(), CatalogError> {
+    let mut tiers = HashSet::new();
+    for (i, preset) in model.vram_presets.iter().enumerate() {
+        let at = format!("{path}/vram_presets/{i}");
+        if !tiers.insert(preset.vram_gb) {
+            return Err(invalid(format!("{at}/vram_gb"), "duplicate VRAM tier"));
+        }
+        let variant = model.variant(&preset.variant_id).ok_or_else(|| {
+            invalid(
+                format!("{at}/variant_id"),
+                "expected an exact variant ID from this model",
+            )
+        })?;
+        if !preset.params.validate() {
+            return Err(invalid(format!("{at}/params"), "invalid launch parameters"));
+        }
+        if model
+            .max_context
+            .is_some_and(|max| preset.params.ctx_size > max)
+        {
+            return Err(invalid(
+                format!("{at}/params/ctx_size"),
+                "exceeds model max_context",
+            ));
+        }
+        if preset.params.spec_draft_n_max.is_some()
+            && !variant.mtp_embedded
+            && !variant.files.iter().any(|file| file.role == FileRole::Mtp)
+        {
+            return Err(invalid(
+                format!("{at}/params/spec_draft_n_max"),
+                "requires an MTP-capable variant",
+            ));
+        }
+        let has_mmproj = variant
+            .files
+            .iter()
+            .any(|file| file.role == FileRole::Mmproj);
+        if preset.params.image_min_tokens.is_some() && !(model.capabilities.vision && has_mmproj) {
+            return Err(invalid(
+                format!("{at}/params/image_min_tokens"),
+                "requires a vision model and a projector",
+            ));
+        }
+        if (model.capabilities.vision || model.capabilities.audio) && !has_mmproj {
+            return Err(invalid(
+                format!("{at}/variant_id"),
+                "preset for a multimodal model requires a projector",
+            ));
         }
     }
     Ok(())
@@ -191,11 +252,13 @@ fn hex_string(value: &str, len: usize) -> bool {
 
 fn validate_files(model: &Model, variant: &Variant, path: &str) -> Result<(), CatalogError> {
     let mut file_paths = HashSet::new();
+    let mut companion_roles = HashSet::new();
     let repo_prefix = format!("https://huggingface.co/{}/resolve/", model.repo);
     let expected_revision = model.repo_revision.as_deref().unwrap_or("main");
     for (i, file) in variant.files.iter().enumerate() {
         let at = format!("{path}/{i}");
         let key = file.path.to_ascii_lowercase();
+
         if !key.ends_with(".gguf") || !file.path.split('/').all(portable_component) {
             return Err(invalid(
                 format!("{at}/path"),
@@ -204,6 +267,12 @@ fn validate_files(model: &Model, variant: &Variant, path: &str) -> Result<(), Ca
         }
         if !file_paths.insert(key) {
             return Err(invalid(format!("{at}/path"), "duplicate file path"));
+        }
+        if file.role != FileRole::Model && !companion_roles.insert(&file.role) {
+            return Err(invalid(
+                format!("{at}/role"),
+                "duplicate companion file role",
+            ));
         }
         if file.size_bytes == 0 {
             return Err(invalid(
@@ -310,11 +379,62 @@ pub struct Model {
     pub context_note: Option<String>,
     pub sampling: Option<Sampling>,
     pub variants: Vec<Variant>,
+    #[serde(default)]
+    pub vram_presets: Vec<VramPreset>,
 }
 
 impl Model {
     pub fn variant(&self, id: &str) -> Option<&Variant> {
         self.variants.iter().find(|variant| variant.id == id)
+    }
+
+    /// Looks up the exact VRAM tier; there is no implicit fallback.
+    pub fn vram_preset(&self, vram_gb: u32) -> Option<&VramPreset> {
+        self.vram_presets
+            .iter()
+            .find(|preset| preset.vram_gb == vram_gb)
+    }
+}
+
+#[derive(Debug, Deserialize)]
+pub struct VramPreset {
+    pub vram_gb: u32,
+    pub variant_id: String,
+    /// Minimum available system RAM, in GiB.
+    pub min_ram_gb: u32,
+    pub backends: Vec<String>,
+    pub params: LaunchParams,
+}
+
+/// Typed launch settings, without paths, authentication or free-form arguments.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct LaunchParams {
+    pub ctx_size: u32,
+    /// `None` lets the engine choose the GPU layer count automatically.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gpu_layers: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fit_target_mib: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub spec_draft_n_max: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub image_min_tokens: Option<u32>,
+}
+
+impl LaunchParams {
+    /// Checks numeric bounds and that a fit target is used only with auto offload.
+    /// Model and companion compatibility are checked separately.
+    pub fn validate(&self) -> bool {
+        self.ctx_size > 0
+            && self.gpu_layers.is_none_or(|n| (1..=1024).contains(&n))
+            && self
+                .fit_target_mib
+                .is_none_or(|n| self.gpu_layers.is_none() && (512..=16384).contains(&n))
+            && self.spec_draft_n_max.is_none_or(|n| (1..=16).contains(&n))
+            && self
+                .image_min_tokens
+                .is_none_or(|n| (1..=4096).contains(&n))
     }
 }
 
@@ -363,6 +483,10 @@ pub struct Variant {
     pub name: String,
     pub description: Option<LocalizedText>,
     pub quantization: String,
+    /// The model weights include an MTP layer; this does not enable it at runtime.
+    /// Omitted in legacy catalogs, where it defaults to false.
+    #[serde(default)]
+    pub mtp_embedded: bool,
     pub total_size_bytes: u64,
     pub vram_recommendation_gb: Option<u32>,
     pub requires_engine_min: Option<String>,
@@ -378,7 +502,7 @@ pub struct ModelFile {
     pub role: FileRole,
 }
 
-#[derive(Debug, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "snake_case")]
 pub enum FileRole {
     Model,

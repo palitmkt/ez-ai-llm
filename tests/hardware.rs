@@ -9,6 +9,7 @@ fn gpu(memory: GpuMemory, budget: Option<u64>) -> Gpu {
         name: format!("{memory:?}"),
         memory,
         local_available_bytes: budget,
+        shared_capacity_bytes: None,
         dedicated_capacity_bytes: if memory == GpuMemory::Dedicated {
             24 * G
         } else {

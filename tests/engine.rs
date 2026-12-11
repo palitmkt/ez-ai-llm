@@ -84,11 +84,38 @@ mod live {
             .build()
             .unwrap();
         let health = format!("{}/health", server.base_url());
+        let page = client
+            .get(server.base_url())
+            .header(reqwest::header::ACCEPT_ENCODING, "gzip")
+            .send()
+            .unwrap();
+        assert_eq!(page.status(), reqwest::StatusCode::OK);
+        assert!(
+            page.headers()[reqwest::header::CONTENT_TYPE]
+                .to_str()
+                .unwrap()
+                .starts_with("text/html")
+        );
+        assert!(page.bytes().unwrap().len() > 100);
+        let models = format!("{}/v1/models", server.base_url());
+        assert_eq!(
+            client.get(&models).send().unwrap().status(),
+            reqwest::StatusCode::UNAUTHORIZED
+        );
+        assert_eq!(
+            client
+                .get(&models)
+                .bearer_auth(server.api_key().unwrap())
+                .send()
+                .unwrap()
+                .status(),
+            reqwest::StatusCode::OK
+        );
         let completion = format!("{}/completion", server.base_url());
         let result: Value = serde_json::from_reader(
             client
                 .post(completion)
-                .bearer_auth(server.api_key())
+                .bearer_auth(server.api_key().unwrap())
                 .header("Content-Type", "application/json")
                 .body(
                     json!({"prompt": "Once upon a time", "n_predict": 8, "temperature": 0.0})

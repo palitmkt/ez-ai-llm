@@ -4,6 +4,7 @@ use crate::engine::GpuSupport;
 use thiserror::Error;
 
 mod fit;
+pub mod telemetry;
 pub use fit::{Estimate, Fit, FitReason, FitTarget, MemoryProfile, TextModel};
 
 #[cfg(all(windows, target_arch = "x86_64"))]
@@ -39,6 +40,8 @@ pub struct Gpu {
     pub local_available_bytes: Option<u64>,
     /// Driver-reported dedicated video memory. Do not add this to RAM on UMA.
     pub dedicated_capacity_bytes: u64,
+    /// Windows' maximum shared system memory for the adapter; not reserved or free RAM.
+    pub shared_capacity_bytes: Option<u64>,
     pub support: GpuSupport,
 }
 

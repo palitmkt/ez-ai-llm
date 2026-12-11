@@ -23,14 +23,14 @@
 | 类型 | 判断依据 | 处理 |
 |---|---|---|
 | 模型主档（分卷） | `-0000N-of-0000M.gguf` 命名 | 整组分下载，`role: "model"` |
-| 多模态投影 | 档名 `mmproj-*.gguf` | `role: "mmproj"`，启动时加 `--mmproj` |
-| 推測解码头 | 档名 `mtp-*.gguf` | `role: "mtp"`，**只在人工验证配对后**才写入设定档 |
-| 校准/嵌入表 | `imatrix*`、`engram*` | 不下载，清单中标注即可 |
+| 多模態投影 | 從上游文件確認與該量化版本相容 | `role: "mmproj"`，一併下載及載入；沒有可用的多模態資產，不列入下載清單 |
+| MTP 加速 | 核對發布者及固定引擎版本的啟動方式 | 已內建填 `mtp_embedded: true`，不用重抓加速頭；必須外接才列 `role: "mtp"`，由啟動器一併下載、驗證並開啟 |
+| 校準／替換用嵌入表 | `imatrix*`、另存的 `engram/*.gguf_file` | 不放入標準下載清單；若 Engram 是原配分卷之一，仍須保留整組分卷 |
 | 其他 | 无法归类 | 报告给编辑者，**不要猜** |
 
 ⚠️ **铁律**：
 - **不可**靠档名自动配对 MTP 头（`mtp-*-Q4_K.gguf` 对应 Q4_K_M 还是 Q4_K_S？这是猜的，配错会出怪结果）——只有编辑者验证过才写
-- 同一仓库有重复精度档（如 `mmproj-F16` 与 `mmproj-F32`）时，预设选较小者并在说明中注明
+- 若有多種精度的投影檔，依發布者的相容性說明與實測證據選擇，不按檔案大小猜測。投影和外接 MTP 均計入整包下載量；引擎啟動成功不表示推測解碼確實有產生草稿。
 
 ### 1.3 收集校验资讯
 
@@ -40,12 +40,12 @@
 ### 1.4 硬件建议（需标注假设）
 
 - 分离三种数字：**下载大小**（档案总和）、**所需磁盘空间**（下载大小＋缓冲）、**记忆体需求**（权重＋KV 快取估算）
-- VRAM 建议值必须标注假设：后端（CUDA/Vulkan/CPU）、上下文长度、offload 策略
-- 不确定时**留空**，不要编造阈值
+- 逐一審查 **8、12、16、24、32、64、128 GB** 專屬顯存級距。每個模型家族在每個級距最多一個量化。可選全部放在顯卡或顯存＋系統 RAM；混合配置須分別記錄顯存與啟動當下所需的可用 RAM。統一記憶體不套用這七個專屬顯存級距。
+- 註明實測或估算所用的引擎與後端、上下文、權重及快取放置、投影檔與 MTP 的額外開銷。保守估算及來源留在維護資料；找不到可支持的組合就留空，不靠磁碟大小填表。原有量化的檔案資料要保留，避免「本地模型」裡已下載的版本消失。第一份審核資料見 [Qwen4-35B-A3B](QWEN4-35B-CATALOG-REVIEW.md)。
 
 ## 2. 产出阶段（AI 按模板填写）
 
-输出格式见 [config/schema.json](../config/schema.json) 与范例 [config/models-qwen4-35b.json](../config/models-qwen4-35b.json)。
+輸出格式見 [config/schema.json](../config/schema.json) 及現行範例 [config/models.json](../config/models.json)。
 
 每个模型条目必填：
 
@@ -56,15 +56,21 @@
   "repo": "publisher/model",
   "repo_revision": "<commit SHA>",
   "license": "Apache-2.0",
-  "capabilities": { "chat": true, "vision": false, "thinking": false, "agent": false },
+  "capabilities": { "chat": true, "vision": true, "thinking": false, "agent": false },
   "engine_requirement": { "engine": "llama.cpp", "min_version": "bXXXX" },
   "default_context": 32768,
   "max_context": 1048576,
   "sampling": { "thinking": {...}, "non_thinking": {...} },
-  "variants": [ { "id": "...", "files": [...], "total_size_bytes": N, "vram_recommendation_gb": N } ],
+  "variants": [ { "id": "...", "files": [...], "total_size_bytes": N, "mtp_embedded": false } ],
   "description": { "zh-TW": "...", "zh-CN": "...", "en": "...", "ja": "...", "ko": "..." }
 }
 ```
+
+### 2.1 顯存級距與啟動設定
+
+把已審查的級距放在模型的 `vram_presets`。每筆包含 `vram_gb`（級距）、`variant_id`（現有量化 ID）、`min_ram_gb`（啟動時所需可用 RAM，以 GiB 記錄）及 `backends`（有依據的 GPU 後端）。`params` 記錄 `ctx_size`，並按需加上 `gpu_layers`、`fit_target_mib`、`spec_draft_n_max` 或 `image_min_tokens`；引擎不支援的參數不放入。不得放入任意命令列、模型路徑或認證資訊。
+
+若兩個級距使用同一量化，兩筆都指向同一個 `variant_id`，各自保留 `params`。檔案、固定下載網址、大小與 SHA-256 只在量化資料中定義一次。使用者選擇下載時，啟動器用該級距資料產生本機 `params.ini`，不用重新推算硬體設定。
 
 ## 3. 审核阶段（人工执行）
 
@@ -73,16 +79,16 @@
 - [ ] 档案分类正确（尤其 MTP 配对、mmproj 版本选择）
 - [ ] `engine_requirement.min_version` 正确（旧引擎会拒绝载入新架构）
 - [ ] 采样参数来自官方文件，非 AI 杜撰
-- [ ] VRAM 建议值的假设已注明或留空
+- [ ] 每個顯存級距最多一筆，檔案引用正確；上下文、顯存＋RAM 分配與啟動參數有可查的依據，證據不足的級距留空。
 - [ ] 五语描述品质（繁中/简中/英/日/韩各看一次）
 - [ ] SHA-256 來源可靠（固定版本的 `lfs.oid` 或官方校驗檔）。
 
 ## 4. 发布
 
 1. 将新条目合并进 `config/models.json`
-2. 一般模型更新不變更 `schema_version`；只有格式變更時，才和支援該格式的解析器一起調整。
+2. 相容的新增選填欄位不變更 `schema_version`；發布前也用現行公開版的載入器核對，避免舊版的「更新列表」失效。
 3. 在变更日志（`changelog` 栏位或 commit message）写明：新增/修改了哪些模型、验证了什么
-4. push 到 main branch → 程式端透过 raw URL 自动取得
+4. 獲准發布後只提交核對過的清單；程式透過 main 分支的 raw URL 取得。不要把啟動器改動與清單一起發布。
 
 ## 5. 常见坑清单
 

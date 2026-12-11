@@ -4,7 +4,9 @@ mod install;
 mod releases;
 mod server;
 pub use install::{EngineError, EngineManager, InstalledEngine};
-pub use server::{RunningServer, ServerError};
+pub use server::{
+    ModelLaunch, MtpLaunch, Port, RunningServer, ServerError, ServiceTelemetry, short_model_id,
+};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Backend {

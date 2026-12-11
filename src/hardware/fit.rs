@@ -124,13 +124,14 @@ impl TextModel {
             }
             FitTarget::Gpu(gpu) => match (gpu.memory, gpu.local_available_bytes) {
                 (GpuMemory::Unified | GpuMemory::Dedicated, Some(bytes)) => {
-                    let raw = if gpu.memory == GpuMemory::Dedicated
-                        && gpu.dedicated_capacity_bytes != 0
-                    {
-                        bytes.min(gpu.dedicated_capacity_bytes)
-                    } else {
-                        bytes
+                    let capacity = match gpu.memory {
+                        GpuMemory::Dedicated if gpu.dedicated_capacity_bytes != 0 => {
+                            Some(gpu.dedicated_capacity_bytes)
+                        }
+                        GpuMemory::Unified => gpu.shared_capacity_bytes,
+                        _ => None,
                     };
+                    let raw = bytes.min(capacity.unwrap_or(u64::MAX));
                     Some((gpu.memory, raw.saturating_sub((raw / 10).max(GIB / 2))))
                 }
                 _ => return report(Fit::Caution, FitReason::MissingGpuBudget, None),

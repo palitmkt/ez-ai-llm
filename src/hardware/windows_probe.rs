@@ -88,6 +88,8 @@ fn adapters() -> Vec<Gpu> {
                     memory: architecture(&adapter),
                     local_available_bytes: local_budget(&adapter),
                     dedicated_capacity_bytes: desc.DedicatedVideoMemory as u64,
+                    shared_capacity_bytes: (desc.SharedSystemMemory != 0)
+                        .then_some(desc.SharedSystemMemory as u64),
                     support: GpuSupport {
                         cuda: cuda.contains(&id),
                         vulkan: vulkan.contains(&id),

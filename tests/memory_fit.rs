@@ -30,6 +30,26 @@ fn unified_gpu_can_also_be_limited_by_its_own_driver_budget() {
     );
 }
 
+#[test]
+fn unified_gpu_does_not_confuse_wddm_budget_with_reported_capacity() {
+    let model = TextModel {
+        weights_bytes: 12 * G,
+        starter_context: 1024,
+        profile: Some(profile()),
+    };
+    let mut device = gpu(GpuMemory::Unified, Some(24 * G));
+    device.shared_capacity_bytes = Some(8 * G);
+    assert_eq!(
+        model.estimate(ram(27 * G), FitTarget::Gpu(&device)).fit,
+        Fit::Insufficient
+    );
+    device.shared_capacity_bytes = None;
+    assert_eq!(
+        model.estimate(ram(27 * G), FitTarget::Gpu(&device)).fit,
+        Fit::Likely
+    );
+}
+
 fn ram(available_bytes: u64) -> Ram {
     Ram {
         total_bytes: 32 * G,
@@ -41,6 +61,7 @@ fn gpu(memory: GpuMemory, local_available_bytes: Option<u64>) -> Gpu {
         name: "test adapter".into(),
         memory,
         local_available_bytes,
+        shared_capacity_bytes: None,
         dedicated_capacity_bytes: 24 * G,
         support: GpuSupport {
             cuda: false,

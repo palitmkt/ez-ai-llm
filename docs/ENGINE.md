@@ -4,11 +4,13 @@
 
 - `Hardware::detect()?.gpu_support().backends()` 依本機驅動和裝置回傳 CUDA 13.5、Vulkan、CPU 的候選順序。Vulkan 不要求獨立顯示記憶體。候選順序不保證特定模型能載入；實際 GPU 裝置切換尚未接入。見[硬體偵測](HARDWARE.md)。
 - `EngineManager` 把下載檔和可續傳的暫存檔放在 `engines/downloads/<版本>/`。`import()` 可離線使用指定目錄裡的原始官方 ZIP。CUDA 要同時有引擎 ZIP 和同版 CUDA runtime ZIP。兩種安裝方式都驗證檔案大小和 SHA-256；完成解壓後才將暫存目錄轉為 `engines/<版本>/<後端>/`，不覆寫已安裝的舊版。請使用個人專用的攜帶資料夾，不要讓其他人寫入該目錄。
-- `InstalledEngine::start()` 啟動已放在 `models/` 的單一文字 GGUF（分卷傳入第一片），不在線上找模型。它只綁定 `127.0.0.1`，每次啟動有新的 API 金鑰。`RunningServer::stop()` 或正常釋放控制物件會停止該行程。引擎快取位於 `cache/llama.cpp/`。這一步不含桌面介面、系統開機自啟、圖片、MTP 或 Qwen4 相容性認證。
+- `InstalledEngine::start()` 啟動已放在 `models/` 的單一文字 GGUF（分卷傳入第一片），不在線上找模型，並產生當次 API 金鑰。桌面介面改用 `start_with_key()`：指定金鑰，或停用驗證。兩者都只綁定 `127.0.0.1`。`RunningServer::stop()` 或正常釋放控制物件會停止該行程。引擎快取位於 `cache/llama.cpp/`。這一步不含系統開機自啟、圖片、MTP 或 Qwen4 相容性認證。
 
 ## 實機驗證
 
-更新引擎版本時，請確認 `/v1/models` 未帶金鑰回傳 `401`、帶正確金鑰且模型可用時回傳 `200`；啟動器以這兩個回應確認服務已就緒。
+模型啟動時一律傳入 `--parallel 1`，不依 GGUF 或 VRAM 級距調整。這代表本機伺服器一次處理一個推理請求，不是只能建一個對話。可從目前運行的伺服器 `GET /props` 查驗 `total_slots`。
+
+更新引擎版本時，請確認 `--ui` 能啟用該版內建的 Llama Chat（以瀏覽器或帶 `Accept-Encoding: gzip` 的客戶端開啟 `/`，應收到 HTML），且 `/v1/models` 無金鑰時回傳 `401`，帶正確金鑰且模型可用時回傳 `200`。啟動器以 API 的這兩個回應確認服務已就緒。
 
 ```sh
 cargo test --locked --test engine official_cpu_engine_download_start_infer_and_stop -- --ignored
